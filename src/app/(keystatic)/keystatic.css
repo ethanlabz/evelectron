@@ -1,0 +1,14 @@
+/* Lock Keystatic to the default branch by disabling branch-switching/creation UI */
+div:has(> [role='combobox'][aria-label='Current branch']) {
+  pointer-events: none;
+  cursor: default;
+}
+
+div:has(> [role='combobox'][aria-label='Current branch']) > div {
+  display: none !important;
+}
+
+button[aria-label='git actions'],
+button:has(path[d*='M18 15v6M21 18h-6']) {
+  display: none !important;
+}

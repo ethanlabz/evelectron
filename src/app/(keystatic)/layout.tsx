@@ -1,3 +1,5 @@
+import './keystatic.css';
+
 export default function RootLayout({
   children,
 }: {

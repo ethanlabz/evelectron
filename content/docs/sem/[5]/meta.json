@@ -1,0 +1,7 @@
+{
+  "title": "5th Semester",
+  "description": "Practical Resources",
+  "icon": "FlaskConical",
+  "defaultOpen": true,
+  "pages": ["index", "PR", "PR2", "PR3", "..."]
+}
