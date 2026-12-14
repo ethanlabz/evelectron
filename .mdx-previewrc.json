@@ -1,0 +1,5 @@
+{
+  "components": {
+    "Cards": "./src/components/Cards.tsx"
+  }
+}
