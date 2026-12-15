@@ -111,11 +111,11 @@ export default function HomePage() {
               Browse Docs
             </Link>
             <Link
-              href='/keystatic'
+              href='https://github.com/dorukaysor'
               className='inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-background/70 px-4 py-2 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent'
             >
               <FolderGit className='size-4' />
-              Visit the Developer
+              Who Documented?
             </Link>
           </div>
         </section>

@@ -8,6 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary/90 text-primary-foreground hover:bg-primary/80",
+        primary: "bg-primary/90 text-primary-foreground hover:bg-primary/80",
         outline:
           "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -54,4 +55,6 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+type ButtonProps = VariantProps<typeof buttonVariants>
+
+export { Button, buttonVariants, type ButtonProps }

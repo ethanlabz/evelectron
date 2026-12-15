@@ -7,8 +7,17 @@ import { cn } from '../../../lib/utils';
 import { type ButtonProps, buttonVariants } from '../../../components/ui/button';
 import { Dialog } from '@base-ui/react/dialog';
 
-export interface SearchTriggerProps extends Omit<ComponentProps<'button'>, 'color'>, ButtonProps {
+type SearchTriggerVariant = Extract<
+  ButtonProps['variant'],
+  'default' | 'ghost' | 'outline' | 'primary' | 'secondary'
+>;
+type SearchTriggerSize = Extract<ButtonProps['size'], 'icon' | 'icon-sm' | 'icon-xs' | 'sm'>;
+
+export interface SearchTriggerProps extends Omit<ComponentProps<'button'>, 'color'> {
   hideIfDisabled?: boolean;
+  variant?: SearchTriggerVariant | null;
+  color?: SearchTriggerVariant | null;
+  size?: SearchTriggerSize | null;
 }
 
 export function SearchTrigger({
