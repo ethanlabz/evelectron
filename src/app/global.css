@@ -3,12 +3,12 @@
 /* @import 'fumadocs-ui/css/black.css'; */
 /* @import 'fumadocs-ui/css/vitepress.css'; */
 /* @import 'fumadocs-ui/css/dusk.css'; */
-/* @import 'fumadocs-ui/css/catppuccin.css'; */
+@import 'fumadocs-ui/css/catppuccin.css';
 /* @import 'fumadocs-ui/css/ocean.css'; */
 /* @import 'fumadocs-ui/css/purple.css'; */
 /* @import 'fumadocs-ui/css/solar.css'; */
 /* @import 'fumadocs-ui/css/ruby.css'; */
-@import 'fumadocs-ui/css/aspen.css';
+/* @import 'fumadocs-ui/css/aspen.css'; */
 
 @import 'fumadocs-ui/css/generated/spacious.css';
 @import 'fumadocs-ui/css/preset.css';
@@ -81,6 +81,7 @@ html > body[data-scroll-locked] {
 @layer base {
   body {
     @apply bg-background text-foreground font-sans;
+    font-variant-numeric: tabular-nums;
   }
 
   h1,

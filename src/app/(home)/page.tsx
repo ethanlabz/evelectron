@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -10,6 +8,8 @@ import {
   KeyRound,
   Terminal,
 } from 'lucide-react';
+import { LastUpdated } from '@/components/ui/last-updated';
+import { TopographyBackground } from '@/components/bg/Topography';
 
 interface Practical {
   code: string;
@@ -21,12 +21,13 @@ interface Semester {
   href: string;
   status: string;
   practicals: Practical[];
+  disabled?: Boolean;
 }
 
 const GITHUB_REPO = {
   owner: 'ethanlabz',
   name: 'evelectron',
-  branch: 'master',
+  branch: 'main',
   href: 'https://github.com/ethanlabz/evelectron',
 };
 
@@ -61,25 +62,35 @@ const SEMESTERS: Semester[] = [
       { code: 'PR2', title: 'Web Technologies' },
       { code: 'PR3', title: 'Programming with Java' },
     ],
+    disabled: true,
   },
   {
     sem: 'SEM 06',
     href: '/docs/sem/%5B6%5D',
     status: 'N/A',
-    practicals: [
-      { code: 'PR1', title: 'Software Engineering' },
-    ],
+    practicals: [{ code: 'PR1', title: 'Software Engineering' }],
+    disabled: true,
   },
 ];
 
 export default function HomePage() {
   return (
-    <main className='flex flex-1 flex-col p-3 sm:p-4 lg:h-[calc(100dvh-3.5rem)] lg:overflow-hidden'>
-      <div className='grid flex-1 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6'>
+    <main className='relative flex flex-1 flex-col p-3 sm:p-4 lg:h-[calc(100dvh-3.5rem)] lg:overflow-hidden'>
+      
+      <TopographyBackground className='fixed z-0 inset-0 h-screen w-screen text-fd-muted-foreground' interactive={true} />
+      
+      <div className='z-2 grid flex-1 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-6'>
         {/* Primary HUD Module (Cols 1-8, Rows 1-4) */}
-        <section className='relative flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 p-5 backdrop-blur-md lg:col-span-8 lg:row-span-4 lg:p-6'>
-          <div className='flex items-center justify-between gap-2'>
-            <span></span>
+        <section className='relative flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 backdrop-blur-xs p-5 lg:col-span-8 lg:row-span-4 lg:p-6'>
+          <div className='flex items-center justify-end gap-2'>
+            <span className='font-mono text-xs text-fd-muted-foreground'>
+              Press{' '}
+              <span className='py-0.5 px-1.5 border-2 border-accent rounded-sm bg-accent/50'>
+                D
+              </span>{' '}
+              to toggle theme
+            </span>
+            <span className='text-muted-foreground hidden md:flex'>|</span>
             <span className='font-mono text-xs text-fd-muted-foreground'>
               <span className='py-0.5 px-1.5 border-2 border-accent rounded-sm bg-accent/50'>
                 CTRL
@@ -93,13 +104,16 @@ export default function HomePage() {
           </div>
 
           <div className='my-6 flex flex-col justify-center gap-2 lg:my-0 lg:flex-1'>
-            <span className='font-mono text-[11px] uppercase tracking-[0.22em] text-fd-muted-foreground'>
-              INDEX // 03—06
-            </span>
             <h1 className='text-4xl font-semibold tracking-tight text-fd-foreground sm:text-5xl lg:text-6xl'>
               evElectron
             </h1>
-            <div className='mt-2 h-px w-24 bg-fd-border' />
+            <div className='mt-2 h-px w-32 bg-fd-border' />
+            <LastUpdated
+              owner={GITHUB_REPO.owner}
+              repo={GITHUB_REPO.name}
+              branch={GITHUB_REPO.branch}
+              className='font-mono text-xs text-fd-muted-foreground'
+            />
           </div>
 
           <div className='flex flex-wrap items-center gap-3 pt-2'>
@@ -111,7 +125,7 @@ export default function HomePage() {
               Browse Docs
             </Link>
             <Link
-              href='https://github.com/dorukaysor'
+              href='/dev'
               className='inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-background/70 px-4 py-2 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent'
             >
               <FolderGit className='size-4' />
@@ -125,7 +139,7 @@ export default function HomePage() {
           href={GITHUB_REPO.href}
           target='_blank'
           rel='noreferrer'
-          className='group flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 p-4 backdrop-blur-md transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40 lg:col-span-4 lg:row-span-2'
+          className='group flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 p-4 backdrop-blur-xs transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40 lg:col-span-4 lg:row-span-2'
         >
           <div className='flex items-center justify-between'>
             <span className='font-mono text-xs uppercase tracking-wider text-fd-muted-foreground'>
@@ -151,13 +165,16 @@ export default function HomePage() {
         </a>
 
         {/* Quick Endpoints / LLM & Repository Access (Cols 9-12, Rows 3-4) */}
-        <section className='flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 p-4 backdrop-blur-md lg:col-span-4 lg:row-span-2'>
+        <section className='flex flex-col justify-between rounded-xl border border-fd-border bg-fd-card/60 p-4 backdrop-blur-xs lg:col-span-4 lg:row-span-2 gap-4'>
+        <div>
           <div className='flex items-center justify-between'>
             <span className='font-mono text-xs uppercase tracking-wider text-fd-muted-foreground'>
               Machine & Source Endpoints
             </span>
             <Terminal className='size-4 text-fd-muted-foreground' />
           </div>
+          <span className='font-serif italic text-xs tracking-wider text-fd-muted-foreground'>only if know your way around...</span>
+        </div>
 
           <div className='space-y-1.5 font-mono text-xs'>
             <Link
@@ -181,8 +198,8 @@ export default function HomePage() {
         {SEMESTERS.map((item) => (
           <Link
             key={item.sem}
-            href={item.href}
-            className='group flex flex-col justify-between overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 p-4 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40 lg:col-span-3 lg:row-span-2'
+            href={item.disabled ? '' : item.href}
+            className='group flex flex-col justify-between overflow-hidden rounded-xl border border-fd-border bg-fd-card/60 backdrop-blur-xs p-4 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent/40 lg:col-span-3 lg:row-span-2'
           >
             <div className='flex items-center justify-between gap-2'>
               <div className='flex items-center gap-2'>

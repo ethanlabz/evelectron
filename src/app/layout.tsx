@@ -1,8 +1,8 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import {
+  Playfair_Display,
   Instrument_Serif,
-  Inter,
   JetBrains_Mono,
   Outfit,
   Space_Grotesk,
@@ -18,9 +18,9 @@ const def_sans = Outfit({
   subsets: ['latin'],
 });
 
-const def_serif = Instrument_Serif({
+const def_serif = Playfair_Display({
   variable: '--font-def-serif',
-  weight: '400',
+  // weight: '400',
   subsets: ['latin'],
 });
 
@@ -36,6 +36,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       className={`${def_display.variable} ${def_sans.variable} ${def_serif.variable} ${def_mono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      </head>
       <body className='flex flex-col min-h-screen'>
         <RootProvider>{children}</RootProvider>
       </body>
