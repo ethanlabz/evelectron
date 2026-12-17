@@ -34,7 +34,7 @@ const GITHUB_REPO = {
 const SEMESTERS: Semester[] = [
   {
     sem: 'SEM 03',
-    href: '/docs/sem/%5B3%5D',
+    href: '/docs/sem/3',
     status: 'ARCHIVED',
     practicals: [
       { code: 'PR1', title: 'Programming with C++' },
@@ -45,7 +45,7 @@ const SEMESTERS: Semester[] = [
   },
   {
     sem: 'SEM 04',
-    href: '/docs/sem/%5B4%5D',
+    href: '/docs/sem/4',
     status: 'ARCHIVED',
     practicals: [
       { code: 'PR1', title: 'Operating Systems' },
@@ -55,7 +55,7 @@ const SEMESTERS: Semester[] = [
   },
   {
     sem: 'SEM 05',
-    href: '/docs/sem/%5B5%5D',
+    href: '/docs/sem/5',
     status: 'N/A',
     practicals: [
       { code: 'PR1', title: 'Programming with Python' },
@@ -66,7 +66,7 @@ const SEMESTERS: Semester[] = [
   },
   {
     sem: 'SEM 06',
-    href: '/docs/sem/%5B6%5D',
+    href: '/docs/sem/6',
     status: 'N/A',
     practicals: [{ code: 'PR1', title: 'Software Engineering' }],
     disabled: true,
