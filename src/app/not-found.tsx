@@ -8,6 +8,7 @@ import ScrollReveal, {
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import TechText from '@/components/animations/TechText';
+import { TopographyBackground } from '@/components/bg/Topography';
 
 interface BackButtonProps {
   fallbackUrl?: string;
@@ -37,10 +38,15 @@ export function BackButton({ fallbackUrl = '/' }: BackButtonProps) {
 
 export default function NotFound() {
   return (
-    <main className='flex items-center justify-center h-screen w-screen overflow-hidden'>
+    <main className='relative flex items-center justify-center h-screen w-screen overflow-hidden'>
+      <TopographyBackground
+        className='fixed z-0 inset-0 h-screen w-screen text-fd-muted-foreground'
+        interactive={true}
+      />
+
       <ScrollRevealGroup
         stagger={0.6}
-        className='flex flex-col items-center justify-center'
+        className='flex flex-col items-center justify-center rounded backdrop-blur-xs h-full w-full'
       >
         <TechText
           text='404'
@@ -53,7 +59,9 @@ export default function NotFound() {
           letterSpacing={0.02}
         />
         <span className='absolute flex flex-col items-center justify-center z-10 text-lg font-semibold tracking-wider mt-64 gap-3'>
-          <span className='font-bold tracking-wider'>This page doesn't exist</span>
+          <span className='font-bold tracking-wider'>
+            This page doesn't exist
+          </span>
           <BackButton />
         </span>
       </ScrollRevealGroup>

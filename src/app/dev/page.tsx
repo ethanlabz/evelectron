@@ -5,6 +5,7 @@ import ScrollReveal, {
   ScrollRevealGroup,
 } from '@/components/animations/ScrollReveal';
 import TechText from '@/components/animations/TechText';
+import { TopographyBackground } from '@/components/bg/Topography';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -32,9 +33,7 @@ interface BackButtonProps {
   label?: string;
 }
 
-export function BackButton({
-  fallbackUrl = '/',
-}: BackButtonProps) {
+export function BackButton({ fallbackUrl = '/' }: BackButtonProps) {
   const handleBack = () => {
     if (window.history.length > 1) {
       window.history.back();
@@ -44,7 +43,12 @@ export function BackButton({
   };
 
   return (
-    <ScrollReveal as={Button} variant='outline' className='px-6 w-[calc(100vw-64px)] md:w-32 transition-all duration-300 ease-in' onClick={handleBack}>
+    <ScrollReveal
+      as={Button}
+      variant='outline'
+      className='px-6 w-32 transition-all duration-300 ease-in'
+      onClick={handleBack}
+    >
       <ArrowLeft className='size-4' /> Go Back
     </ScrollReveal>
   );
@@ -53,9 +57,14 @@ export function BackButton({
 export default function Dev() {
   return (
     <div className='flex items-center justify-center h-screen w-screen overflow-hidden'>
+      <TopographyBackground
+        className='fixed z-0 inset-0 h-screen w-screen text-fd-muted-foreground'
+        interactive={true}
+      />
+
       <ScrollRevealGroup
         stagger={0.6}
-        className='flex flex-col items-center justify-center'
+        className='flex flex-col items-center justify-center backdrop-blur-xs h-full w-full'
       >
         <TechText
           text={author.name}
@@ -66,7 +75,13 @@ export default function Dev() {
           dashLength={12}
         />
 
-        <div className='absolute top-8 left-8 '>
+        {/* pc */}
+        <div className='hidden md:flex md:absolute top-8 left-8'>
+          <BackButton />
+        </div>
+
+        {/* mobile */}
+        <div className='absolute md:hidden mt-42'>
           <BackButton />
         </div>
 
