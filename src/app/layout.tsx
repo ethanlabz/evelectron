@@ -1,4 +1,6 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import type { Metadata } from 'next';
+import { appName } from '@/lib/shared';
 import './global.css';
 import {
   Playfair_Display,
@@ -7,6 +9,7 @@ import {
   Outfit,
   Space_Grotesk,
 } from 'next/font/google';
+import { MetaData } from 'fumadocs-core/source';
 
 const def_display = Space_Grotesk({
   variable: '--font-def-display',
@@ -29,6 +32,25 @@ const def_mono = JetBrains_Mono({
   subsets: ['latin'],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'your-domain-name';
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: appName,
+    template: `%s ― ${appName}`,
+  },
+  description: 'Documentation of semester-wise practical records',
+  openGraph: {
+    type: 'website',
+    siteName: appName,
+    locale: 'en_US',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
     <html
@@ -37,7 +59,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <head>
-        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+        <link rel='shortcut icon' href='favicon.ico' type='image/x-icon' />
       </head>
       <body className='flex flex-col min-h-screen'>
         <RootProvider>{children}</RootProvider>
