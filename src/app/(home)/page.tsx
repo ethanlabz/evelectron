@@ -56,20 +56,20 @@ const SEMESTERS: Semester[] = [
   {
     sem: 'SEM 05',
     href: '/docs/sem/5',
-    status: 'N/A',
+    status: 'ACTIVE',
     practicals: [
       { code: 'PR1', title: 'Programming with Python' },
       { code: 'PR2', title: 'Web Technologies' },
       { code: 'PR3', title: 'Programming with Java' },
     ],
-    disabled: true,
+    // disabled: true,
   },
   {
     sem: 'SEM 06',
     href: '/docs/sem/6',
-    status: 'N/A',
+    status: 'SOON',
     practicals: [{ code: 'PR1', title: 'Software Engineering' }],
-    disabled: true,
+    // disabled: true,
   },
 ];
 

@@ -16,16 +16,23 @@ const author = {
     handle: 'dorukaysor',
     url: 'https://github.com/dorukaysor',
   },
-  socials: {
-    dc: {
-      id: '1022125906321473628',
-      url: 'https://discord.com/users/1022125906321473628',
+  socials: [
+    {
+      appName: 'github',
+      id: 'dorukaysor',
+      url: 'https://github.com/dorukaysor',
     },
-    ig: {
+    {
+      appName: 'instagram',
       id: 'dorukaysor',
       url: 'https://instagram.com/dorukaysor',
     },
-  },
+    {
+      appName: 'discord',
+      id: 'dorukaysor',
+      url: 'https://discord.com/users/1022125906321473628',
+    },
+  ],
 };
 
 interface BackButtonProps {
@@ -89,31 +96,27 @@ export default function Dev() {
           direction='up'
           className='absolute w-full flex flex-col items-center justify-center gap-2 bottom-8 text-sm tracking-wider text-fd-muted-foreground px-12 capitalize'
         >
+          <span className='flex items-center justify-between w-64 gap-2'>
+            <div className='w-full h-px bg-fd-muted-foreground/30'></div>
+            <span>socials</span>
+            <div className='w-full h-px bg-fd-muted-foreground/30'></div>
+          </span>
           <div className='flex flex-col md:flex-row items-center justify-center gap-2'>
-            <Link
-              href={author.github.url}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              <Button
-                variant='outline'
-                className='px-6 w-[calc(100vw-64px)] md:w-32 transition-all duration-300 ease-in'
+            {author.socials.map((social) => (
+              <Link
+                key={social.url}
+                href={social.url}
+                target='_blank'
+                rel='noopener noreferrer'
               >
-                Github
-              </Button>
-            </Link>
-            <Link
-              href={author.socials.dc.url}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              <Button
-                variant='outline'
-                className='px-6 w-[calc(100vw-64px)] md:w-32 transition-all duration-300 ease-in'
-              >
-                Discord
-              </Button>
-            </Link>
+                <Button
+                  variant='outline'
+                  className='group px-6 w-[calc(100vw-64px)] md:w-fit transition-all duration-300 ease-in'
+                >
+                  {social.appName}
+                </Button>
+              </Link>
+            ))}
           </div>
         </ScrollReveal>
       </ScrollRevealGroup>
