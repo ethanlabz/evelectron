@@ -1,0 +1,22 @@
+---
+title: Experiment 09
+---
+
+## Aim of the experiment
+> Track changes across iterations and generate release notes using Git and GitHub Projects.
+
+
+## Iteration & Release Workflow
+1. Group backlog issues and pull requests by sprint/milestone on a GitHub Project board.
+2. Tag tested milestones using semantic versioning (`v0.1.0`, `v1.0.0`).
+3. Generate release notes summarizing features, fixes, and known limitations.
+
+
+```bash
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
+```
+
+
+## Conclusion
+Changes across iterations were tracked in GitHub Projects and packaged into versioned release notes using Git tags.

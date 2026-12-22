@@ -1,0 +1,29 @@
+---
+title: Experiment 08
+---
+
+## Aim of the experiment
+> Perform repository workflows—commit, branch, merge, and push—using Git and GitHub.
+
+
+## Workflow Steps
+
+```bash
+git switch -c feat/exp-08-workflow
+git add .
+git commit -m "feat: add initial module"
+git push -u origin feat/exp-08-workflow
+
+git switch main
+git pull origin main
+git merge --no-ff feat/exp-08-workflow
+git push origin main
+```
+
+
+## Verification
+Confirmed feature isolation on a dedicated branch, clean merge into main, and remote synchronization on GitHub.
+
+
+## Conclusion
+> Core Git and GitHub repository operations—branching, committing, merging, and pushing—were executed and verified.

@@ -1,0 +1,35 @@
+---
+title: Experiment 05
+---
+
+## Aim of the experiment
+> Implement a basic application structured around a Layered or MVC architecture.
+
+
+## MVC Structure
+- **Model (`bookModel.js`):** Data access and validation rules.
+- **Controller (`bookController.js`):** Request handling, status codes, orchestration.
+- **View (`index.html` / JSON response):** User-facing rendering.
+
+```js
+// Controller example (MVC separation)
+export function createBookController(model) {
+  return {
+    list(req, res) {
+      res.status(200).json({ items: model.findAll() });
+    },
+    create(req, res) {
+      const { title, author } = req.body || {};
+      if (!title || !author) {
+        return res.status(400).json({ error: "title and author are required" });
+      }
+      const created = model.insert({ title, author });
+      res.status(201).json(created);
+    },
+  };
+}
+```
+
+
+## Conclusion
+> A basic application was implemented using MVC separation so routing, business rules, and presentation remain independently maintainable.

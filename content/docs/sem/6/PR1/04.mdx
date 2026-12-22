@@ -1,0 +1,21 @@
+---
+title: Experiment 04
+---
+
+## Aim of the experiment
+> Design UML Use Case diagrams and Data Flow Diagrams (DFDs) for a Library Management System.
+
+
+## Actors & Core Use Cases
+- **Member:** Search books, borrow/reserve, return, view fines.
+- **Librarian:** Add/update catalog, issue/return books, manage members.
+- **System/Scheduler:** Send due-date reminders, calculate overdue penalties.
+
+
+## DFD Hierarchy
+- **Level 0 (Context):** Member and Librarian exchange requests, receipts, and catalog queries with the Library Management System.
+- **Level 1:** Splits into `1.0 Catalog & Search`, `2.0 Circulation (Issue/Return)`, `3.0 Fine & Notification`, backed by `D1 Books`, `D2 Members`, and `D3 Loans`.
+
+
+## Conclusion
+> UML Use Case boundaries and multi-level DFDs were designed to capture actor interactions and data flows for the Library Management System.

@@ -1,0 +1,42 @@
+---
+title: Experiment 02
+---
+
+## Aim of the experiment
+> Compare Waterfall, Agile, and Iterative process models, and develop a simple application following Agile practices.
+
+
+## Model Comparison
+
+| Criterion | Waterfall | Iterative | Agile |
+| :--- | :--- | :--- | :--- |
+| Flow | Sequential phases | Repeated full cycles | Time-boxed sprints |
+| Change Cost | High late in cycle | Moderate between cycles | Low via backlog grooming |
+| Working Software | Late | Per iteration | Every sprint |
+| Best Fit | Fixed/regulated specs | Evolving prototypes | Dynamic requirements |
+
+
+## Agile Mini-App (Sprint 1 Notes Store)
+
+```js
+export function createNotesStore() {
+  const notes = [];
+  return {
+    add(text) {
+      const note = { id: notes.length + 1, text: text.trim(), done: false };
+      notes.push(note);
+      return note;
+    },
+    toggle(id) {
+      const n = notes.find((x) => x.id === id);
+      if (n) n.done = !n.done;
+      return n;
+    },
+    list: () => [...notes],
+  };
+}
+```
+
+
+## Conclusion
+> Agile enabled faster feedback and incremental delivery compared to Waterfall, validated by a minimal JavaScript sprint build.

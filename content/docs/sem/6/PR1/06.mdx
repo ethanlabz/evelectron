@@ -1,0 +1,30 @@
+---
+title: Experiment 06
+---
+
+## Aim of the experiment
+> Design a responsive user interface for an online banking system using Figma or HTML/CSS.
+
+
+## Layout & Responsiveness
+- **Core Views:** Account summary cards, quick transfer form, recent transactions table.
+- **Breakpoints:** Single-column stack on mobile (`< 768px`), split dashboard grid on desktop (`>= 768px`).
+- **Accessibility:** High-contrast labels, keyboard-focusable controls, clear error states.
+
+```css
+.banking-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .banking-grid {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+```
+
+
+## Conclusion
+> A responsive online banking UI was designed with adaptive layout rules and accessible form structure across screen sizes.
